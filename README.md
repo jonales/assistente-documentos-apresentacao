@@ -22,6 +22,7 @@ rede interna.
 3. O **usuário** pergunta no chat. O assistente busca os trechos mais parecidos **só nos acervos que a equipe
    dele pode consultar** e o modelo escreve a resposta com base neles, citando a fonte.
 4. O usuário avalia a resposta (👍/👎), e o administrador acompanha a **qualidade** com perguntas de teste.
+5. O que não está nos PDFs, mas alguém já resolveu, vira uma **resolução da equipe** e passa a enriquecer as respostas.
 
 ## Funcionalidades
 
@@ -37,6 +38,11 @@ estar em várias equipes. A regra é conferida a cada pergunta: tirar alguém de
   <img src="telas/07-acervos.png" alt="Acervos" width="49%">
   <img src="telas/08-equipes.png" alt="Equipes" width="49%">
 </p>
+
+### Resoluções da equipe
+Quem resolveu um problema que não está nos documentos conta como fez. Depois que o administrador revisa e aprova, o
+assistente usa a solução nas respostas, citada por um código e apresentada como experiência da equipe, não como
+documento oficial. A regra de acesso é a mesma dos PDFs, e uma solução que deixou de valer pode ser aposentada.
 
 ### Fila de processamento
 Mesmo enviando 100 PDFs de uma vez, eles são processados **um por vez**, na ordem de envio, para o chat
@@ -111,7 +117,8 @@ sequenceDiagram
     A->>A: acervos que a equipe pode consultar
     A->>M: vetor da pergunta (bge-m3)
     A->>V: 5 trechos mais parecidos, só nesses acervos
-    A->>M: instruções + trechos + histórico + pergunta
+    A->>V: até 2 resoluções da equipe, nos mesmos acervos
+    A->>M: instruções + trechos + resoluções + histórico + pergunta
     M-->>U: resposta em streaming
     A-->>U: fontes citadas (arquivo e página)
 ```
