@@ -40,7 +40,8 @@ estar em várias equipes. A regra é conferida a cada pergunta: tirar alguém de
 </p>
 
 ### Resoluções da equipe
-Quem resolveu um problema que não está nos documentos conta como fez. Depois que o administrador revisa e aprova, o
+Quem resolveu um problema que não está nos documentos conta como fez, direto do chat ao marcar 👎 na resposta. O
+administrador também vê as perguntas que ainda estão sem solução. Depois que o administrador revisa e aprova, o
 assistente usa a solução nas respostas, citada por um código e apresentada como experiência da equipe, não como
 documento oficial. A regra de acesso é a mesma dos PDFs, e uma solução que deixou de valer pode ser aposentada.
 
